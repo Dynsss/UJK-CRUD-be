@@ -20,7 +20,6 @@ class SiswaModel extends BaseRepository {
         s.kode_siswa,
         s.nama_siswa,
         s.alamat_siswa,
-        DATE_FORMAT(s.tgl_siswa, '%Y-%m-%d') AS tgl_siswa,
         s.jurusan_siswa,
         IFNULL(j.kode_jurusan, '-') AS kode_jurusan,
         s.created_at,
@@ -41,7 +40,6 @@ class SiswaModel extends BaseRepository {
         s.kode_siswa,
         s.nama_siswa,
         s.alamat_siswa,
-        DATE_FORMAT(s.tgl_siswa, '%Y-%m-%d') AS tgl_siswa,
         s.jurusan_siswa,
         IFNULL(j.kode_jurusan, '-') AS kode_jurusan
       FROM siswa s
@@ -68,14 +66,13 @@ class SiswaModel extends BaseRepository {
     try {
       await connection.beginTransaction();
       const sql = `
-        INSERT INTO siswa (kode_siswa, nama_siswa, alamat_siswa, tgl_siswa, jurusan_siswa)
-        VALUES (?, ?, ?, ?, ?)
+        INSERT INTO siswa (kode_siswa, nama_siswa, alamat_siswa, jurusan_siswa)
+        VALUES (?, ?, ?, ?)
       `;
       const [result] = await connection.query(sql, [
         data.kode_siswa,
         data.nama_siswa,
         data.alamat_siswa,
-        data.tgl_siswa,
         data.jurusan_siswa,
       ]);
       await connection.commit();
@@ -97,14 +94,13 @@ class SiswaModel extends BaseRepository {
       await connection.beginTransaction();
       const sql = `
         UPDATE siswa
-        SET kode_siswa = ?, nama_siswa = ?, alamat_siswa = ?, tgl_siswa = ?, jurusan_siswa = ?
+        SET kode_siswa = ?, nama_siswa = ?, alamat_siswa = ?, jurusan_siswa = ?
         WHERE id = ?
       `;
       const [result] = await connection.query(sql, [
         data.kode_siswa,
         data.nama_siswa,
         data.alamat_siswa,
-        data.tgl_siswa,
         data.jurusan_siswa,
         id,
       ]);

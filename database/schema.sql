@@ -20,7 +20,6 @@ CREATE TABLE IF NOT EXISTS siswa (
     kode_siswa VARCHAR(20) NOT NULL UNIQUE,
     nama_siswa VARCHAR(100) NOT NULL,
     alamat_siswa TEXT NOT NULL,
-    tgl_siswa DATE NOT NULL,
     jurusan_siswa VARCHAR(100) NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
@@ -45,10 +44,10 @@ INSERT IGNORE INTO jurusan (kode_jurusan, nama_jurusan) VALUES
 ('AKL', 'Akuntansi dan Keuangan Lembaga'),
 ('MPLB', 'Manajemen Perkantoran dan Layanan Bisnis');
 
-INSERT IGNORE INTO siswa (kode_siswa, nama_siswa, alamat_siswa, tgl_siswa, jurusan_siswa) VALUES
-('SIS001', 'Ahmad Fauzan', 'Jl. Merdeka No. 10, Jakarta', '2007-05-14', 'Rekayasa Perangkat Lunak'),
-('SIS002', 'Siti Nurhaliza', 'Jl. Sudirman No. 25, Bandung', '2007-08-22', 'Teknik Komputer dan Jaringan'),
-('SIS003', 'Budi Santoso', 'Jl. Diponegoro No. 5, Surabaya', '2006-11-03', 'Desain Komunikasi Visual');
+INSERT IGNORE INTO siswa (kode_siswa, nama_siswa, alamat_siswa, jurusan_siswa) VALUES
+('SIS001', 'Ahmad Fauzan', 'Jl. Merdeka No. 10, Jakarta', 'Rekayasa Perangkat Lunak'),
+('SIS002', 'Siti Nurhaliza', 'Jl. Sudirman No. 25, Bandung', 'Teknik Komputer dan Jaringan'),
+('SIS003', 'Budi Santoso', 'Jl. Diponegoro No. 5, Surabaya', 'Desain Komunikasi Visual');
 
 -- ==========================================================
 -- Stored Function: Menghitung total siswa per jurusan
@@ -78,7 +77,6 @@ BEGIN
         s.kode_siswa,
         s.nama_siswa,
         s.alamat_siswa,
-        DATE_FORMAT(s.tgl_siswa, '%Y-%m-%d') AS tgl_siswa,
         s.jurusan_siswa,
         IFNULL(j.kode_jurusan, '-') AS kode_jurusan,
         s.created_at,
@@ -126,6 +124,6 @@ DELIMITER ;
 -- Contoh Transaksi (COMMIT & ROLLBACK)
 -- ==========================================================
 -- START TRANSACTION;
--- INSERT INTO siswa (kode_siswa, nama_siswa, alamat_siswa, tgl_siswa, jurusan_siswa)
--- VALUES ('SIS999', 'Contoh Transaksi', 'Jl. Contoh', '2007-01-01', 'Rekayasa Perangkat Lunak');
+-- INSERT INTO siswa (kode_siswa, nama_siswa, alamat_siswa, jurusan_siswa)
+-- VALUES ('SIS999', 'Contoh Transaksi', 'Jl. Contoh', 'Rekayasa Perangkat Lunak');
 -- ROLLBACK; -- atau COMMIT;

@@ -10,7 +10,6 @@ function validateSiswaPayload(body) {
     { key: 'kode_siswa', label: 'Kode Siswa' },
     { key: 'nama_siswa', label: 'Nama Siswa' },
     { key: 'alamat_siswa', label: 'Alamat Siswa' },
-    { key: 'tgl_siswa', label: 'Tanggal Siswa' },
     { key: 'jurusan_siswa', label: 'Jurusan Siswa' },
   ];
 
@@ -87,7 +86,6 @@ exports.createSiswa = async (req, res) => {
       kode_siswa: req.body.kode_siswa.trim(),
       nama_siswa: req.body.nama_siswa.trim(),
       alamat_siswa: req.body.alamat_siswa.trim(),
-      tgl_siswa: req.body.tgl_siswa,
       jurusan_siswa: req.body.jurusan_siswa.trim(),
     });
 
@@ -137,7 +135,6 @@ exports.updateSiswa = async (req, res) => {
       kode_siswa: req.body.kode_siswa.trim(),
       nama_siswa: req.body.nama_siswa.trim(),
       alamat_siswa: req.body.alamat_siswa.trim(),
-      tgl_siswa: req.body.tgl_siswa,
       jurusan_siswa: req.body.jurusan_siswa.trim(),
     });
 
