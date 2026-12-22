@@ -4,7 +4,7 @@ REST API untuk operasi CRUD **Data Siswa** menggunakan Node.js, Express.js, dan 
 
 ## Persiapan Database
 1. Pastikan MySQL server sudah berjalan.
-2. Jalankan file SQL [schema.sql](database/schema.sql) di MySQL (via phpMyAdmin, MySQL Workbench, atau CLI) untuk membuat database `db_sekolah`, tabel `siswa`, `jurusan`, `log_aktivitas_siswa`, beserta stored procedure, function, dan trigger.
+2. Jalankan file SQL [schema.sql](database/schema.sql) di MySQL (via phpMyAdmin, MySQL Workbench, atau CLI) untuk membuat database `ujk`, tabel `siswa`, `jurusan`, `log_aktivitas_siswa`, beserta stored procedure, function, dan trigger.
 3. Sesuaikan konfigurasi koneksi pada file `.env`.
 
 ## Menjalankan Aplikasi

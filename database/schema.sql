@@ -1,10 +1,10 @@
 -- ==========================================================
--- Skema Database: db_sekolah
+-- Skema Database: ujk
 -- Tugas Praktik Demonstrasi - Pengembangan Web Node.js & React
 -- ==========================================================
 
-CREATE DATABASE IF NOT EXISTS db_sekolah;
-USE db_sekolah;
+CREATE DATABASE IF NOT EXISTS ujk;
+USE ujk;
 
 -- 1. Tabel Master Jurusan (Relasi Entitas)
 CREATE TABLE IF NOT EXISTS jurusan (
